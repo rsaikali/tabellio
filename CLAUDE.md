@@ -17,9 +17,8 @@ every persisted artifact in English.
 This repo is public and stays public. Therefore: **no real personal data** in
 the repo, ever. Examples, fixtures and tests use fictional acts or public-domain
 historical records (registers > 120 years old, no identifiable living person).
-Never a user-supplied scan, never a family act. (Re-added after an edit dropped
-it — it matters here because the sibling project it came from exists precisely
-to keep that kind of data private.)
+Never a user-supplied scan, never a family act (the sibling project it came
+from exists precisely to keep that kind of data private).
 
 ## Rationale — why this shape
 

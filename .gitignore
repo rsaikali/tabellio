@@ -28,8 +28,5 @@ coverage.xml
 .idea/
 .vscode/
 
-# code-review graph (local only)
-.code-review-graph/
-
 # claude code local overrides
 .claude/settings.local.json
