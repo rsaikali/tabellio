@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-22
+
 ### Fixed
 
 - `anthropic` provider: the default model was retired on 2026-06-15; it is now
@@ -65,7 +67,8 @@ First public release (TestPyPI rehearsal only).
 - `python -m tabellio <image>` CLI with `--provider` / `--model` / `--hint` /
   `--lang` / `--context` / `--output` / `--format` / `--no-validate` / `-v`.
 
-[Unreleased]: https://github.com/rsaikali/tabellio/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/rsaikali/tabellio/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/rsaikali/tabellio/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/rsaikali/tabellio/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/rsaikali/tabellio/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/rsaikali/tabellio/releases/tag/v0.1.0
