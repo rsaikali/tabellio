@@ -85,6 +85,37 @@ def test_nim_shrinks_oversized_image_before_send(monkeypatch):
     assert seen["mime"] == "image/jpeg"
 
 
+def test_anthropic_request_is_accepted_by_current_models(monkeypatch):
+    anthropic = pytest.importorskip("anthropic")
+    from types import SimpleNamespace
+
+    from tabellio.providers.anthropic import DEFAULT_MODEL, AnthropicProvider
+
+    seen: dict = {}
+
+    def fake_create(**kw):
+        seen.update(kw)
+        return SimpleNamespace(content=[SimpleNamespace(type="text", text="{}")])
+
+    fake_client = SimpleNamespace(messages=SimpleNamespace(create=fake_create))
+    monkeypatch.setattr(anthropic, "Anthropic", lambda **_: fake_client)
+
+    AnthropicProvider().extract(
+        image=b"x",
+        mime="image/jpeg",
+        system_prompt="s",
+        few_shot=[],
+        user_prompt="u",
+        api_key="k",
+        model=None,
+    )
+
+    assert seen["model"] == DEFAULT_MODEL
+    # Sampling parameters and assistant prefill are a 400 on current models.
+    assert not {"temperature", "top_p", "top_k"} & seen.keys()
+    assert seen["messages"][-1]["role"] == "user"
+
+
 @pytest.mark.parametrize("name", available_providers())
 def test_missing_sdk_raises_provider_not_available(name):
     """If the optional SDK is absent, get_provider must say so cleanly."""

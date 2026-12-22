@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `anthropic` provider: the default model was retired on 2026-06-15; it is now
+  `claude-sonnet-5-6`. `temperature` is no longer sent (rejected by current
+  models) and the default `max_tokens` goes from 4096 to 16000, since thinking
+  tokens count toward it.
+
 ## [0.1.2] - 2026-08-30
 
 ### Added

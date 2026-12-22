@@ -197,7 +197,7 @@ argument.
 | `gemini` | `tabellio[gemini]` | `gemini-3.6-flash` | **free tier**, no card — best on acts |
 | `mistral` | `tabellio[mistral]` | `mistral-small-latest` | paid (`mistral-medium-latest` for harder hands) |
 | `openai` | `tabellio[openai]` | `gpt-4o` | paid |
-| `anthropic` | `tabellio[anthropic]` | `claude-sonnet-4` | paid |
+| `anthropic` | `tabellio[anthropic]` | `claude-sonnet-5-6` | paid |
 | `nim` | `tabellio[nim]` (pulls Pillow) | `meta/llama-3.2-11b-vision-instruct` | free, but slow / weak here |
 | `ollama` | `tabellio[ollama]` | `llama3.2-vision` | local, no key |
 

@@ -8,8 +8,10 @@ import anthropic
 
 from tabellio.errors import ProviderError
 
-DEFAULT_MODEL = "claude-sonnet-4-20250514"
+DEFAULT_MODEL = "claude-sonnet-5-6"
 DEFAULT_TIMEOUT = 120.0
+# Thinking tokens count toward max_tokens, so leave room beyond the JSON itself.
+DEFAULT_MAX_TOKENS = 16000
 
 
 class AnthropicProvider:
@@ -25,7 +27,7 @@ class AnthropicProvider:
         user_prompt: str,
         api_key: str | None,
         model: str | None,
-        max_tokens: int = 4096,
+        max_tokens: int = DEFAULT_MAX_TOKENS,
         timeout: float = DEFAULT_TIMEOUT,
         **options: object,
     ) -> str:
@@ -55,7 +57,6 @@ class AnthropicProvider:
                 system=system_prompt,
                 messages=messages,
                 max_tokens=max_tokens,
-                temperature=0,
             )
         except Exception as exc:
             raise ProviderError(f"anthropic call failed: {exc}") from exc
